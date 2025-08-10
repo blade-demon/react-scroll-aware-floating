@@ -1,0 +1,296 @@
+.scroll-aware-floating {
+  position: fixed;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+  pointer-events: auto;
+  /* 无障碍支持 */
+  outline: none;
+}
+
+/* 默认位置：底部居中 */
+.scroll-aware-floating.position-bottom-center {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-aware-floating.position-bottom-center.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.scroll-aware-floating.position-bottom-center.hidden {
+  transform: translateX(-50%) translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 底部左侧 */
+.scroll-aware-floating.position-bottom-left {
+  bottom: 20px;
+  left: 20px;
+  transform: translateY(0);
+}
+
+.scroll-aware-floating.position-bottom-left.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.scroll-aware-floating.position-bottom-left.hidden {
+  transform: translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 底部右侧 */
+.scroll-aware-floating.position-bottom-right {
+  bottom: 20px;
+  right: 20px;
+  transform: translateY(0);
+}
+
+.scroll-aware-floating.position-bottom-right.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.scroll-aware-floating.position-bottom-right.hidden {
+  transform: translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 顶部居中 */
+.scroll-aware-floating.position-top-center {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-aware-floating.position-top-center.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.scroll-aware-floating.position-top-center.hidden {
+  transform: translateX(-50%) translateY(-100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scroll-aware-floating.animating {
+  transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+/* 浮动按钮样式 */
+.floating-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+/* 按钮变体 */
+.floating-button.variant-primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+}
+
+.floating-button.variant-primary:hover:not(.disabled) {
+  background: linear-gradient(135deg, #0056b3, #004085);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+}
+
+.floating-button.variant-secondary {
+  background: linear-gradient(135deg, #6c757d, #545b62);
+  color: white;
+}
+
+.floating-button.variant-secondary:hover:not(.disabled) {
+  background: linear-gradient(135deg, #545b62, #3d4449);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+}
+
+.floating-button.variant-success {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  color: white;
+}
+
+.floating-button.variant-success:hover:not(.disabled) {
+  background: linear-gradient(135deg, #1e7e34, #155724);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+}
+
+.floating-button.variant-danger {
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  color: white;
+}
+
+.floating-button.variant-danger:hover:not(.disabled) {
+  background: linear-gradient(135deg, #c82333, #a71e2a);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+}
+
+/* 按钮大小 */
+.floating-button.size-small {
+  padding: 8px 16px;
+  font-size: 12px;
+  min-width: 36px;
+  min-height: 36px;
+}
+
+.floating-button.size-medium {
+  padding: 12px 20px;
+  font-size: 14px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.floating-button.size-large {
+  padding: 16px 24px;
+  font-size: 16px;
+  min-width: 52px;
+  min-height: 52px;
+}
+
+/* 禁用状态 */
+.floating-button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.floating-button.disabled:hover {
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 焦点样式 */
+.floating-button:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* 激活状态 */
+.floating-button:active:not(.disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .scroll-aware-floating.position-bottom-center {
+    bottom: 15px;
+    left: 20px;
+    right: 20px;
+    transform: none;
+  }
+  
+  .scroll-aware-floating.position-bottom-center.visible {
+    transform: translateY(0);
+  }
+  
+  .scroll-aware-floating.position-bottom-center.hidden {
+    transform: translateY(100px);
+  }
+
+  .scroll-aware-floating.position-bottom-left,
+  .scroll-aware-floating.position-bottom-right {
+    bottom: 15px;
+  }
+
+  .scroll-aware-floating.position-top-center {
+    top: 15px;
+    left: 20px;
+    right: 20px;
+    transform: none;
+  }
+
+  .scroll-aware-floating.position-top-center.visible {
+    transform: translateY(0);
+  }
+
+  .scroll-aware-floating.position-top-center.hidden {
+    transform: translateY(-100px);
+  }
+
+  .floating-button {
+    padding: 10px 16px;
+    font-size: 13px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .floating-button.size-small {
+    padding: 6px 12px;
+    font-size: 11px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .floating-button.size-large {
+    padding: 14px 20px;
+    font-size: 15px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+/* 确保组件在滚动时不会影响页面布局 */
+.scroll-aware-floating * {
+  box-sizing: border-box;
+}
+
+/* 焦点样式（无障碍支持） */
+.scroll-aware-floating:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* 减少动画（无障碍支持） */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-aware-floating {
+    transition: none;
+  }
+  
+  .scroll-aware-floating.animating {
+    transition: none;
+  }
+
+  .floating-button {
+    transition: none;
+  }
+  
+  .floating-button:hover:not(.disabled) {
+    transform: none;
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  .scroll-aware-floating {
+    border: 2px solid currentColor;
+  }
+  
+  .floating-button {
+    border: 2px solid currentColor;
+  }
+} 
